@@ -1,10 +1,12 @@
-<!DOCTYPE html><html lang="zh-Hant"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>中原大學語言中心 | 精進溝通技巧，深化文化涵養</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
@@ -63,21 +65,96 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 24px -10px rgba(0, 100, 169, 0.15);
         }
+        /* Dropdown Styles */
+        .nav-dropdown {
+            position: relative;
+        }
+        .nav-dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background-color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(114, 119, 133, 0.1);
+            z-index: 60;
+            padding: 0.5rem 0;
+        }
+        .nav-dropdown:hover .nav-dropdown-content {
+            display: block;
+        }
+        .nav-dropdown:hover > a {
+            background-color: #d1e4ff;
+            color: #004c82;
+        }
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: #1b1c1c;
+            font-size: 0.9375rem;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid #f0eded;
+        }
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        .dropdown-item:hover {
+            background-color: #f6f3f2;
+            color: #0064A9;
+        }
     </style>
 </head>
 <body class="bg-surface selection:bg-primary-container selection:text-on-primary-container">
 <!-- TopNavBar Component -->
-<nav class="fixed top-0 w-full z-50 bg-[#fbf9f8]/85 dark:bg-[#1b1c1c]/85 backdrop-blur-md">
-<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<nav class="fixed top-0 w-full z-50 bg-[#fbf9f8]/85 dark:bg-[#1b1c1c]/85 backdrop-blur-md border-b border-outline-variant/10">
+<div class="flex justify-between items-center px-8 py-0 max-w-7xl mx-auto h-20">
 <div class="flex items-center gap-2">
 <span class="text-2xl font-serif font-bold text-[#004c82] dark:text-[#0064a9]" style="">中原大學語言中心</span>
 </div>
-<div class="hidden md:flex items-center gap-8 font-serif text-lg tracking-tight">
-<a class="text-[#004c82] dark:text-[#0064a9] border-b-2 border-[#004c82] pb-1 transition-colors" href="#" style="">首頁</a>
-<a class="text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] hover:bg-[#f6f3f2] dark:hover:bg-[#2a2b2b] transition-colors" href="#" style="">最新消息</a>
-<a class="text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] hover:bg-[#f6f3f2] dark:hover:bg-[#2a2b2b] transition-colors" href="#" style="">中心介紹</a>
-<a class="text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] hover:bg-[#f6f3f2] dark:hover:bg-[#2a2b2b] transition-colors" href="#" style="">常見問題</a>
-<a class="text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] hover:bg-[#f6f3f2] dark:hover:bg-[#2a2b2b] transition-colors" href="#" style="">課程資訊</a>
+<div class="hidden md:flex items-center h-full gap-2 font-serif text-lg tracking-tight">
+<a class="px-4 h-full flex items-center text-[#004c82] dark:text-[#0064a9] border-b-2 border-[#004c82] transition-colors" href="#" style="">首頁</a>
+<a class="px-4 h-full flex items-center text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] hover:bg-[#f6f3f2] dark:hover:bg-[#2a2b2b] transition-colors" href="https://deptweb.cycu.edu.tw/lc/?page_id=6083" style="">最新消息</a>
+<!-- Dropdown: 中心介紹 -->
+<div class="nav-dropdown h-full">
+<a class="px-4 h-full flex items-center gap-1 text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] transition-colors" href="https://deptweb.cycu.edu.tw/lc/?page_id=206" style="">
+<span>中心介紹</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</a>
+<div class="nav-dropdown-content">
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=93">沿革發展</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=99">專任教師</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=1984">兼任教師</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=309">行政人員</a>
+</div>
+</div>
+<!-- Dropdown: 常見問題 -->
+<div class="nav-dropdown h-full">
+<a class="px-4 h-full flex items-center gap-1 text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] transition-colors" href="https://deptweb.cycu.edu.tw/lc/?page_id=3301" style="">
+<span>常見問題</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</a>
+<div class="nav-dropdown-content">
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=3091">畢業門檻</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=3093">應屆畢業生英文會考</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=3144">必修課程</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=3037">自學活動</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=3095">其他</a>
+</div>
+</div>
+<!-- Dropdown: 課程規劃 -->
+<div class="nav-dropdown h-full">
+<a class="px-4 h-full flex items-center gap-1 text-[#1b1c1c] dark:text-[#eae8e7] hover:text-[#004c82] transition-colors" href="#" style="">
+<span>課程規劃</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</a>
+<div class="nav-dropdown-content">
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=87">必修課程</a>
+<a class="dropdown-item" href="#">規章辦法</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=403">畢業門檻</a>
+<a class="dropdown-item" href="https://deptweb.cycu.edu.tw/lc/?page_id=2962">LIVEABC就業學程</a>
+</div>
+</div>
 </div>
 <div class="flex items-center gap-4">
 <button class="flex items-center gap-2 px-5 py-2 rounded border border-outline/30 text-sm font-medium text-primary hover:bg-surface-container-low transition-all active:scale-95 duration-200" style="">
@@ -91,7 +168,7 @@
 <!-- Hero Section -->
 <section class="relative min-h-[85vh] flex items-center overflow-hidden bg-surface-container-low">
 <div class="absolute inset-0 z-0 overflow-hidden">
-<img class="w-full h-full object-cover opacity-10 grayscale scale-105" data-alt="Modern university library with clean architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3QuTYRJ3rsXbRP8FJBS1kAP_98_lz_ImJncmE0NwFKuJ_wzZ1y-3CCYGycCBaEkq8KkrZIUZrOuJexJXN8aml1AqzmxsadXo_KjsMX29JEXykEm6XPfLusalTxojqoMQR6vHXFTN7aZU2RxOrKoQ-J8Gzhkd47rtSGEWNvbux0CMVNGSQk-FfTw7VeYfruns2ILBgyIX1eXZWVk3Z4HbBn77_QR71CD2pS_8fmahE-Fyuc2iWjl1HFMB_mYtodtEZGShjxI8tvEY" style="">
+<img class="w-full h-full object-cover opacity-10 grayscale scale-105" data-alt="Modern university library with clean architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3QuTYRJ3rsXbRP8FJBS1kAP_98_lz_ImJncmE0NwFKuJ_wzZ1y-3CCYGycCBaEkq8KkrZIUZrOuJexJXN8aml1AqzmxsadXo_KjsMX29JEXykEm6XPfLusalTxojqoMQR6vHXFTN7aZU2RxOrKoQ-J8Gzhkd47rtSGEWNvbux0CMVNGSQk-FfTw7VeYfruns2ILBgyIX1eXZWVk3Z4HbBn77_QR71CD2pS_8fmahE-Fyuc2iWjl1HFMB_mYtodtEZGShjxI8tvEY" style=""/>
 <div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-transparent to-transparent"></div>
 </div>
 <div class="relative z-10 max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -100,7 +177,7 @@
                     Chung Yuan Christian University
                 </div>
 <h1 class="text-6xl lg:text-8xl font-serif leading-[1.15] text-on-surface tracking-tight" style="">
-                    精進 <span class="text-primary italic" style="">溝通</span> 技巧， <br>
+                    精進 <span class="text-primary italic" style="">溝通</span> 技巧， <br/>
                     深化 <span class="relative inline-block" style="">文化涵養 <span class="absolute bottom-2 left-0 w-full h-[6px] bg-secondary/20 -z-10"></span></span>
 </h1>
 <p class="text-xl text-on-surface/80 font-sans max-w-2xl leading-relaxed" style="">
@@ -130,8 +207,8 @@
 </div>
 <div class="mt-8 flex items-center justify-between border-t border-outline-variant/30 pt-8">
 <div class="flex -space-x-3">
-<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="Faculty profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj8iEEaUXNh2S9DM9B_vgJynKjR_ZO7wjx3EG3xuyMqkJ9easkm3MDfFQJ5gCcE9apLG6NPQBxEaRd292EuuT5CDVZ8mmCwCmjRNOZ91s7GBCC86OXY3qWTMX6JByRasJBj217AdGd56lvDKNZnuoxp_hVAv6Wj-sWGapFYvaGgvGULvr0a6S1i-rh6qu5Ow7mpptpyP3sWzglY-rixKYqzO2VwA9tklgy6lDeZDK4GEPQyQgoeDWHIWdwf-mv7NqJ3TShAbQxzCI" style="">
-<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="Faculty profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmQAnvu-RIfzqhzrQK1b8xvaJENJNetg4ptTsqiinAXWrFmA4v5iZmjCT2PdVajTVodO9sg-NeSPn2_Yalrhqw9rU9LDLs-HlQjKLsFGjQWaaisf5JHRnttOobkVeSp8cUwf2DDxcSHJAzFWGd6tQR8yGfCJq-iiJWz463dFYr4_Gb-LzogDuZuOtprf_V5t8eNbiRQFGw5Z5FZI7NFx-iqiil-563yYxvwssW2pndSe0g88KWUYgHcIeEC6mhRtqSj_8yRaCUbjg" style="">
+<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="Faculty profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj8iEEaUXNh2S9DM9B_vgJynKjR_ZO7wjx3EG3xuyMqkJ9easkm3MDfFQJ5gCcE9apLG6NPQBxEaRd292EuuT5CDVZ8mmCwCmjRNOZ91s7GBCC86OXY3qWTMX6JByRasJBj217AdGd56lvDKNZnuoxp_hVAv6Wj-sWGapFYvaGgvGULvr0a6S1i-rh6qu5Ow7mpptpyP3sWzglY-rixKYqzO2VwA9tklgy6lDeZDK4GEPQyQgoeDWHIWdwf-mv7NqJ3TShAbQxzCI" style=""/>
+<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="Faculty profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmQAnvu-RIfzqhzrQK1b8xvaJENJNetg4ptTsqiinAXWrFmA4v5iZmjCT2PdVajTVodO9sg-NeSPn2_Yalrhqw9rU9LDLs-HlQjKLsFGjQWaaisf5JHRnttOobkVeSp8cUwf2DDxcSHJAzFWGd6tQR8yGfCJq-iiJWz463dFYr4_Gb-LzogDuZuOtprf_V5t8eNbiRQFGw5Z5FZI7NFx-iqiil-563yYxvwssW2pndSe0g88KWUYgHcIeEC6mhRtqSj_8yRaCUbjg" style=""/>
 <div class="w-12 h-12 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-xs font-bold text-on-surface/60" style="">+12</div>
 </div>
 <a class="text-primary font-bold font-serif flex items-center gap-2 group" href="#" style="">
@@ -184,7 +261,7 @@
 <!-- News Item 1 -->
 <div class="group cursor-pointer">
 <div class="overflow-hidden rounded-lg mb-6 aspect-[16/10] bg-surface-container shadow-inner">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" data-alt="University students working together" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjkjbc6skEb35S8XObtJasZ_l4ZHW-IYg2yVVqi73g5uMGSktmsZnVhIQgX4PIgU6r7uFL-2POOffqb1vDLuYCLe1IFIeYzV0UqhAMlUGaJh5_RPhbDMZ26EhJ9hzvGaBnONGpxQbDykalZF8GXIYxSCSetq-Ro_hDD-nBiACwgJ3wyCc6MjVfLT04j2M73PvstD-a_ywhqgh4Ur88YHPRYVFJDDoXVLQ5kg_tVdGE3eO-fRzxtmixZH3EqF2IC_jTGAL4NaLFiqA" style="">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" data-alt="University students working together" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjkjbc6skEb35S8XObtJasZ_l4ZHW-IYg2yVVqi73g5uMGSktmsZnVhIQgX4PIgU6r7uFL-2POOffqb1vDLuYCLe1IFIeYzV0UqhAMlUGaJh5_RPhbDMZ26EhJ9hzvGaBnONGpxQbDykalZF8GXIYxSCSetq-Ro_hDD-nBiACwgJ3wyCc6MjVfLT04j2M73PvstD-a_ywhqgh4Ur88YHPRYVFJDDoXVLQ5kg_tVdGE3eO-fRzxtmixZH3EqF2IC_jTGAL4NaLFiqA" style=""/>
 </div>
 <div class="space-y-3">
 <span class="font-label text-[10px] font-bold text-on-primary-container bg-primary-container px-3 py-1 rounded uppercase tracking-widest" style="">行政作業</span>
@@ -198,7 +275,7 @@
 <!-- News Item 2 -->
 <div class="group cursor-pointer">
 <div class="overflow-hidden rounded-lg mb-6 aspect-[16/10] bg-surface-container shadow-inner">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" data-alt="Workshop setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9N97xD7WF0PSenSry7Eo8VoKBAfiBX5UwQcppq6pA_rNRTJMEGYhke_ZpQ4Dx6pk-4Hl0K0f_yhtoVFnAmdvYdSR1lX9dl768FkyHz2ml4V4CyEaX55Sii39DqW8MOwW_Vlf_5dq1qMxEbXC6rKg7Oqi6HEgje_VE-Lh5UT7reAs9SpQAfLijDvWJIh1VOTXUQTwV9QlPEAVm7-5i9-1cE73dPXlPpYBfpRdMpMUULNF5jpr5QmYsTiGHsHpdisoSPPycszsopuU" style="">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" data-alt="Workshop setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9N97xD7WF0PSenSry7Eo8VoKBAfiBX5UwQcppq6pA_rNRTJMEGYhke_ZpQ4Dx6pk-4Hl0K0f_yhtoVFnAmdvYdSR1lX9dl768FkyHz2ml4V4CyEaX55Sii39DqW8MOwW_Vlf_5dq1qMxEbXC6rKg7Oqi6HEgje_VE-Lh5UT7reAs9SpQAfLijDvWJIh1VOTXUQTwV9QlPEAVm7-5i9-1cE73dPXlPpYBfpRdMpMUULNF5jpr5QmYsTiGHsHpdisoSPPycszsopuU" style=""/>
 </div>
 <div class="space-y-3">
 <span class="font-label text-[10px] font-bold text-on-secondary-container bg-secondary-container px-3 py-1 rounded uppercase tracking-widest" style="">工作坊</span>
@@ -212,7 +289,7 @@
 <!-- News Item 3 -->
 <div class="group cursor-pointer">
 <div class="overflow-hidden rounded-lg mb-6 aspect-[16/10] bg-surface-container shadow-inner">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" data-alt="Cultural exchange event" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMs6p3EnUzgyY1LhoJnKJZ1o_urtRliOyhesy1g8UpWSiCRZINzIUGBbGLb7iPxnIzIiqDi3w_L9QaEfW0DKx5I-LN-lpjLClXj0gTlWi92SrUjmXl1Xxzs53N4KjNH_e0AZhH1t3q8IxP2SW_7980jK5rLicq3CIrvRdt6VDbgN-jZPjHz9nJ16b_HTqnLwF-kEMyzBhd3xiCcKDWA9MBQpJTRKlByhdxAXz_SIadqq5GDdIj66EITsvtMuiR-IKkAwGG2bRrxAE" style="">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" data-alt="Cultural exchange event" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMs6p3EnUzgyY1LhoJnKJZ1o_urtRliOyhesy1g8UpWSiCRZINzIUGBbGLb7iPxnIzIiqDi3w_L9QaEfW0DKx5I-LN-lpjLClXj0gTlWi92SrUjmXl1Xxzs53N4KjNH_e0AZhH1t3q8IxP2SW_7980jK5rLicq3CIrvRdt6VDbgN-jZPjHz9nJ16b_HTqnLwF-kEMyzBhd3xiCcKDWA9MBQpJTRKlByhdxAXz_SIadqq5GDdIj66EITsvtMuiR-IKkAwGG2bRrxAE" style=""/>
 </div>
 <div class="space-y-3">
 <span class="font-label text-[10px] font-bold text-on-surface/70 bg-surface-container-high px-3 py-1 rounded uppercase tracking-widest" style="">活動</span>
@@ -231,7 +308,7 @@
 <div class="bg-primary rounded-lg overflow-hidden shadow-2xl relative">
 <div class="grid grid-cols-1 lg:grid-cols-2">
 <div class="p-12 lg:p-20 space-y-10 relative z-10 text-white">
-<h2 class="text-5xl lg:text-6xl font-serif font-bold leading-tight" style="">立即加入我們的<br>全球社群。</h2>
+<h2 class="text-5xl lg:text-6xl font-serif font-bold leading-tight" style="">立即加入我們的<br/>全球社群。</h2>
 <p class="text-lg text-white/80 max-w-md font-sans leading-relaxed" style="">歡迎親臨全人教育村（教學大樓）諮詢關於學分認證、證照門檻或客製化語言學習路徑。 </p>
 <div class="flex flex-col sm:flex-row gap-5">
 <button class="bg-white text-primary px-8 py-4 rounded font-bold flex items-center justify-center gap-3 hover:bg-surface-container-low transition-colors" style="">
@@ -244,7 +321,7 @@
 </div>
 </div>
 <div class="relative min-h-[400px]">
-<img class="absolute inset-0 w-full h-full object-cover" data-alt="Architectural detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX3FGmltG4zPpwtJNjmex1bPLO4xN6FK2uUi91e887YUF7NVook0nA_WF5IpiJ_bitaJfnVOPYONVl54Lv29Mg7QOq6tQAPqJK7Qj6FIAP4a4Mu0LyTZqsZ6DhxZcQQm33fm8NrFq9bcxN9fQugGlOgKjBrTA7PCem_cHh1LGpcdCdokV_-KHFJaOQ9DtrsBiM6UpoFTtA9kqjd5IP1EY5jDQLQLaBGRQ0v6bM5Tn7GuDq1HNSZzyD4PE2S0XKhr2WPurimLzFgqM" style="">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Architectural detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX3FGmltG4zPpwtJNjmex1bPLO4xN6FK2uUi91e887YUF7NVook0nA_WF5IpiJ_bitaJfnVOPYONVl54Lv29Mg7QOq6tQAPqJK7Qj6FIAP4a4Mu0LyTZqsZ6DhxZcQQm33fm8NrFq9bcxN9fQugGlOgKjBrTA7PCem_cHh1LGpcdCdokV_-KHFJaOQ9DtrsBiM6UpoFTtA9kqjd5IP1EY5jDQLQLaBGRQ0v6bM5Tn7GuDq1HNSZzyD4PE2S0XKhr2WPurimLzFgqM" style=""/>
 <div class="absolute inset-0 bg-primary/30 mix-blend-multiply"></div>
 </div>
 </div>
@@ -267,7 +344,7 @@
 <ul class="space-y-4 text-[#5d5e5e] dark:text-[#c1c7d2]">
 <li class="flex items-start gap-3" style="">
 <span class="material-symbols-outlined text-[18px] text-[#004c82]" style="">location_on</span>
-                    桃園市中壢區中北路200號<br>全人教育村 204室
+                    桃園市中壢區中北路200號<br/>全人教育村 204室
                 </li>
 <li class="flex items-center gap-3" style="">
 <span class="material-symbols-outlined text-[18px] text-[#004c82]" style="">call</span>
